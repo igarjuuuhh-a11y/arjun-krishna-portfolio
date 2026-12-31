@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Arjun Krishna — technology, design and visual storytelling portfolio." />
+  <script>
+    // Start at the hero on refresh, even when the previous URL contained a section hash.
+    const isRefresh = performance.getEntriesByType('navigation')[0]?.type === 'reload';
+    if (isRefresh) {
+      history.scrollRestoration = 'manual';
+      if (location.hash) history.replaceState(history.state, '', location.pathname + location.search);
+      const returnToTop = () => window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+      returnToTop();
+      window.addEventListener('pageshow', returnToTop, { once: true });
+    }
+  </script>
+  <link rel="preload" as="image" href="/frames/ezgif-frame-001.jpg" />
+  <title>Arjun Krishna — Portfolio</title>
+</head>
+<body>
+  <div id="root"></div>
+  <script type="module" src="/src/main.tsx"></script>
+</body>
+</html>
